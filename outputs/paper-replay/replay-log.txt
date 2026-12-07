@@ -1,0 +1,70 @@
+=== 1. MODEL-BASED LEARNING ===
+  (A, hit) -> B: count=2/3, P=0.666667, mean_R=0.000000
+  (A, hit) -> END: count=1/3, P=0.333333, mean_R=-1.000000
+  (B, stick) -> END: count=2/2, P=1.000000, mean_R=0.000000
+  (C, hit) -> D: count=1/1, P=1.000000, mean_R=0.000000
+  (D, hit) -> E: count=1/1, P=1.000000, mean_R=0.000000
+  (E, stick) -> END: count=1/1, P=1.000000, mean_R=0.000000
+  State A: V1=-0.333333, V2=-0.333333
+  State B: V1=0.000000, V2=0.000000
+  State C: V1=0.000000, V2=0.000000
+  State D: V1=0.000000, V2=0.000000
+  State E: V1=0.000000, V2=0.000000
+
+=== 2. DIRECT EVALUATION (MONTE CARLO) ===
+  Game 1 returns: [('A', 1.0), ('B', 1.0)]
+  Game 2 returns: [('A', -1.0)]
+  Game 3 returns: [('C', 0.0), ('D', 0.0), ('E', 0.0)]
+  Game 4 returns: [('A', -1.0), ('B', -1.0)]
+  State A: count=3, sum=-1.000000, V=-0.333333
+  State B: count=2, sum=0.000000, V=0.000000
+  State C: count=1, sum=0.000000, V=0.000000
+  State D: count=1, sum=0.000000, V=0.000000
+  State E: count=1, sum=0.000000, V=0.000000
+
+=== 3. TD(0) (TWO PASSES) ===
+  --- Pass 1 ---
+  G1 S1 (A->B): V_old=0.000000, R=0.0, V_next=0.000000, target=0.000000, V_new=0.000000
+  G1 S2 (B->END): V_old=0.000000, R=1.0, V_next=0.000000, target=1.000000, V_new=0.100000
+  G2 S1 (A->END): V_old=0.000000, R=-1.0, V_next=0.000000, target=-1.000000, V_new=-0.100000
+  G3 S1 (C->D): V_old=0.000000, R=0.0, V_next=0.000000, target=0.000000, V_new=0.000000
+  G3 S2 (D->E): V_old=0.000000, R=0.0, V_next=0.000000, target=0.000000, V_new=0.000000
+  G3 S3 (E->END): V_old=0.000000, R=0.0, V_next=0.000000, target=0.000000, V_new=0.000000
+  G4 S1 (A->B): V_old=-0.100000, R=0.0, V_next=0.100000, target=0.100000, V_new=-0.080000
+  G4 S2 (B->END): V_old=0.100000, R=-1.0, V_next=0.000000, target=-1.000000, V_new=-0.010000
+  --- Pass 2 ---
+  G1 S1 (A->B): V_old=-0.080000, R=0.0, V_next=-0.010000, target=-0.010000, V_new=-0.073000
+  G1 S2 (B->END): V_old=-0.010000, R=1.0, V_next=0.000000, target=1.000000, V_new=0.091000
+  G2 S1 (A->END): V_old=-0.073000, R=-1.0, V_next=0.000000, target=-1.000000, V_new=-0.165700
+  G3 S1 (C->D): V_old=0.000000, R=0.0, V_next=0.000000, target=0.000000, V_new=0.000000
+  G3 S2 (D->E): V_old=0.000000, R=0.0, V_next=0.000000, target=0.000000, V_new=0.000000
+  G3 S3 (E->END): V_old=0.000000, R=0.0, V_next=0.000000, target=0.000000, V_new=0.000000
+  G4 S1 (A->B): V_old=-0.165700, R=0.0, V_next=0.091000, target=0.091000, V_new=-0.140030
+  G4 S2 (B->END): V_old=0.091000, R=-1.0, V_next=0.000000, target=-1.000000, V_new=-0.018100
+
+=== 4. Q-LEARNING (TWO PASSES) ===
+  --- Pass 1 ---
+  G1 S1 (A,hit->B): Q_old=0.000000, R=0.0, maxQ_next=0.000000, target=0.000000, Q_new=0.000000
+  G1 S2 (B,stick->END): Q_old=0.000000, R=1.0, maxQ_next=0.000000, target=1.000000, Q_new=0.100000
+  G2 S1 (A,hit->END): Q_old=0.000000, R=-1.0, maxQ_next=0.000000, target=-1.000000, Q_new=-0.100000
+  G3 S1 (C,hit->D): Q_old=0.000000, R=0.0, maxQ_next=0.000000, target=0.000000, Q_new=0.000000
+  G3 S2 (D,hit->E): Q_old=0.000000, R=0.0, maxQ_next=0.000000, target=0.000000, Q_new=0.000000
+  G3 S3 (E,stick->END): Q_old=0.000000, R=0.0, maxQ_next=0.000000, target=0.000000, Q_new=0.000000
+  G4 S1 (A,hit->B): Q_old=-0.100000, R=0.0, maxQ_next=0.100000, target=0.100000, Q_new=-0.080000
+  G4 S2 (B,stick->END): Q_old=0.100000, R=-1.0, maxQ_next=0.000000, target=-1.000000, Q_new=-0.010000
+  --- Pass 2 ---
+  G1 S1 (A,hit->B): Q_old=-0.080000, R=0.0, maxQ_next=0.000000, target=0.000000, Q_new=-0.072000
+  G1 S2 (B,stick->END): Q_old=-0.010000, R=1.0, maxQ_next=0.000000, target=1.000000, Q_new=0.091000
+  G2 S1 (A,hit->END): Q_old=-0.072000, R=-1.0, maxQ_next=0.000000, target=-1.000000, Q_new=-0.164800
+  G3 S1 (C,hit->D): Q_old=0.000000, R=0.0, maxQ_next=0.000000, target=0.000000, Q_new=0.000000
+  G3 S2 (D,hit->E): Q_old=0.000000, R=0.0, maxQ_next=0.000000, target=0.000000, Q_new=0.000000
+  G3 S3 (E,stick->END): Q_old=0.000000, R=0.0, maxQ_next=0.000000, target=0.000000, Q_new=0.000000
+  G4 S1 (A,hit->B): Q_old=-0.164800, R=0.0, maxQ_next=0.091000, target=0.091000, Q_new=-0.139220
+  G4 S2 (B,stick->END): Q_old=0.091000, R=-1.0, maxQ_next=0.000000, target=-1.000000, Q_new=-0.018100
+
+  Final Q-table:
+  State A: Q(stick)=0.000000, Q(hit)=-0.139220 -> greedy=stick
+  State B: Q(stick)=-0.018100, Q(hit)=0.000000 -> greedy=hit
+  State C: Q(stick)=0.000000, Q(hit)=0.000000 -> greedy=tie
+  State D: Q(stick)=0.000000, Q(hit)=0.000000 -> greedy=tie
+  State E: Q(stick)=0.000000, Q(hit)=0.000000 -> greedy=tie
